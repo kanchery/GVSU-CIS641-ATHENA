@@ -1,3 +1,4 @@
+import os
 import uuid
 from datetime import datetime, timezone
 from typing import Optional, List
@@ -155,7 +156,8 @@ class RunLogSchema(BaseModel):
     timestamp: datetime
 
 # Database engine & session
-DATABASE_URL = "sqlite:///./backend/athena.db"
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "athena.db")
+DATABASE_URL = f"sqlite:///{DB_PATH}"
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

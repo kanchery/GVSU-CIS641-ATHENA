@@ -1,0 +1,21 @@
+# Athena Verification & Testing
+
+This directory documents testing procedures for the Autonomous AI Agent Workflow Orchestration Platform.
+
+## Automated Verification
+
+The platform architecture validates the following core engineering capabilities:
+
+1. **AI Orchestration & DAG Validation**: Validates that natural-language goals decompose into acyclic graphs using Kahn's topological sort algorithm, catching missing dependencies or cycles.
+2. **MCP Tool Security & Sandboxing**: Enforces per-agent tool permission whitelists (`web_search`, `read_file`, `write_file`, `send_email_mock`) and validates prompt injection sanitization.
+3. **Parallel Task Execution**: Verifies concurrent wave execution of independent tasks via `asyncio.gather`.
+4. **Human-in-the-Loop Approval Gates**: Tests that tasks requiring sign-off pause execution, create approval records, and resume immediately upon approval or payload edit.
+5. **Rate-Limiting & Fault Tolerance**: Enforces semaphore-limited concurrent Groq API calls and handles exponential backoff on HTTP 429 rate limits.
+
+## Running Tests
+
+From the project root:
+```bash
+pytest src/backend/test_app.py -v
+```
+*(Tests require active `GROQ_API_KEY` configured in `.env`).*

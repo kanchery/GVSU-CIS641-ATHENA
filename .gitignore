@@ -7,16 +7,17 @@ __pycache__/
 .env
 
 # Database
-backend/athena.db
+src/backend/athena.db
 *.db
 *.sqlite
 
 # Frontend
-frontend/node_modules/
-frontend/dist/
-frontend/.vite/
+src/frontend/node_modules/
+src/frontend/dist/
+src/frontend/.vite/
+node_modules/
+dist/
 
 # Temp & logs
 *.log
 .DS_Store
-
