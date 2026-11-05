@@ -29,21 +29,22 @@ These tasks are assigned to specialized agents (`Researcher`, `Analyst`, `Writer
 
 ## Project Documents
 
-- **[Final Software Requirements Specification (Final SRS)](docs/software_requirements_specification_final.html)**
-- [Midterm Software Requirements Specification](docs/software_requirements_specification.html)
-- [System Request](docs/System%20Request.pdf)
-- [Project Proposal](docs/proposal-template.html)
-- [Midterm Presentation](docs/Team_Athena_Mid-Term%20Presentation.pdf)
+- **[Final Software Requirements Specification (Final SRS)](docs/software_requirements_specification_final.md)**
+- **[Midterm Software Requirements Specification](docs/software_requirements_specification.md)**
+- **[System Request Document (PDF)](docs/System%20Request.pdf)**
+- **[Team Athena Midterm Presentation Slides (PDF)](docs/Team_Athena_Mid-Term%20Presentation.pdf)**
+- **[Formal Project Proposal Template](docs/proposal-template.md)**
 
 ---
 
 ## Project Diagrams & Artifacts
 
-- [Use Case Diagram 1](artifacts/use-case-diagram-1.pdf)
-- [Use Case Diagram 2](artifacts/use-case-diagram-2.pdf)
-- [Activity Diagram 1: DAG Synthesis](artifacts/ACTIVITY%201.pdf)
-- [Activity Diagram 2: Execution Engine](artifacts/ACTIVITY%202.pdf)
-- [CRC Card and Class Diagram](artifacts/crc-card-and-class-diagram.pdf)
+- **[Use Case Diagram 1 (PDF)](artifacts/use-case-diagram-1.pdf)**
+- **[Use Case Diagram 2 (PDF)](artifacts/use-case-diagram-2.pdf)**
+- **[Activity Diagram 1: DAG Synthesis (PDF)](artifacts/ACTIVITY%201.pdf)**
+- **[Activity Diagram 2: Execution Engine (PDF)](artifacts/ACTIVITY%202.pdf)**
+- **[CRC Card and Class Diagram (PDF)](artifacts/crc-card-and-class-diagram.pdf)**
+- **[Artifacts Catalog Readme](artifacts/README.md)**
 
 ---
 

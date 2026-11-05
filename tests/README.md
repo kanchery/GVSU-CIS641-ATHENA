@@ -12,10 +12,11 @@ The platform architecture validates the following core engineering capabilities:
 4. **Human-in-the-Loop Approval Gates**: Tests that tasks requiring sign-off pause execution, create approval records, and resume immediately upon approval or payload edit.
 5. **Rate-Limiting & Fault Tolerance**: Enforces semaphore-limited concurrent Groq API calls and handles exponential backoff on HTTP 429 rate limits.
 
-## Running Tests
+---
 
-From the project root:
-```bash
-pytest src/backend/test_app.py -v
-```
-*(Tests require active `GROQ_API_KEY` configured in `.env`).*
+## Related Documentation
+
+- **[Final Software Requirements Specification (Final SRS)](../docs/software_requirements_specification_final.md)**
+- **[Design Diagrams & Artifacts Catalog](../artifacts/README.md)**
+- **[Source Code Architecture](../src/README.md)**
+- **[Repository Main Readme](../README.md)**

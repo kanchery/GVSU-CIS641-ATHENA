@@ -48,3 +48,12 @@ npm install
 npm run dev
 ```
 Open **http://localhost:5173** in your web browser.
+
+---
+
+## Related Documentation & Deliverables
+
+- **[Final Software Requirements Specification (Final SRS)](../docs/software_requirements_specification_final.md)**
+- **[Design Diagrams & Artifacts Catalog](../artifacts/README.md)**
+- **[Repository Main Readme](../README.md)**
+- **[Term Project Web Portal](../index.md)**

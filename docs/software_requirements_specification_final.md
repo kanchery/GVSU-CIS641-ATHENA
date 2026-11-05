@@ -204,33 +204,35 @@ This section establishes formal bi-directional traceability between the system r
 
 | Artifact ID | Artifact Name | Requirement ID |
 | :---: | :--- | :--- |
-| **UC-01** | User Authentication & Role Selection | FR13, NFR6, NFR7, NFR8, NFR16 |
-| **UC-02** | Enter High-Level Goal Prompt | FR1, NFR19 |
-| **UC-03** | AI Orchestrator Synthesizes Task DAG | FR1, FR2, FR3, FR4, FR5 |
-| **UC-04** | Visual Workflow Designer Canvas | FR26, NFR5, NFR17, NFR18 |
-| **UC-05** | Agent Configuration & Tool Permissions | FR6, FR10, NFR9, NFR24 |
-| **UC-06** | Parallel Task Execution & Tool Calls | FR7, FR8, FR9, FR16, NFR3 |
-| **UC-07** | Human Approval Gate Decision | FR11, FR12, FR13, FR14, FR15, NFR20 |
-| **UC-08** | Real-Time Monitoring & Telemetry Stream | FR21, FR22, FR23, FR24, FR25, NFR2 |
-| **UC-09** | Task Failure Retry & Downstream Rerun | FR19, FR20, NFR12, NFR13, NFR14 |
-| **UC-10** | Compile & Download Executive Markdown Report | FR27, FR28, FR29, FR30, NFR10, NFR29 |
+| **[UC-01](../artifacts/use-case-diagram-1.pdf)** | User Authentication & Role Selection | FR13, NFR6, NFR7, NFR8, NFR16 |
+| **[UC-02](../artifacts/use-case-diagram-1.pdf)** | Enter High-Level Goal Prompt | FR1, NFR19 |
+| **[UC-03](../artifacts/use-case-diagram-1.pdf)** | AI Orchestrator Synthesizes Task DAG | FR1, FR2, FR3, FR4, FR5 |
+| **[UC-04](../artifacts/use-case-diagram-1.pdf)** | Visual Workflow Designer Canvas | FR26, NFR5, NFR17, NFR18 |
+| **[UC-05](../artifacts/use-case-diagram-1.pdf)** | Agent Configuration & Tool Permissions | FR6, FR10, NFR9, NFR24 |
+| **[UC-06](../artifacts/use-case-diagram-2.pdf)** | Parallel Task Execution & Tool Calls | FR7, FR8, FR9, FR16, NFR3 |
+| **[UC-07](../artifacts/use-case-diagram-2.pdf)** | Human Approval Gate Decision | FR11, FR12, FR13, FR14, FR15, NFR20 |
+| **[UC-08](../artifacts/use-case-diagram-2.pdf)** | Real-Time Monitoring & Telemetry Stream | FR21, FR22, FR23, FR24, FR25, NFR2 |
+| **[UC-09](../artifacts/use-case-diagram-2.pdf)** | Task Failure Retry & Downstream Rerun | FR19, FR20, NFR12, NFR13, NFR14 |
+| **[UC-10](../artifacts/use-case-diagram-2.pdf)** | Compile & Download Executive Markdown Report | FR27, FR28, FR29, FR30, NFR10, NFR29 |
 
 ---
 
 ## Class Diagram Traceability
 
+*Refer to the complete design diagram in [CRC Card and Class Diagram (PDF)](../artifacts/crc-card-and-class-diagram.pdf).*
+
 | Artifact Name | Requirement ID |
 | :---: | :--- |
-| **User (Model & Schema)** | FR13, NFR6, NFR7, NFR8, NFR16 |
-| **Agent (Model & Schema)** | FR2, FR6, FR10, NFR9, NFR24 |
-| **Workflow (Model & Schema)** | FR1, FR3, FR11, FR18, FR27, NFR11 |
-| **Task (Model & Schema)** | FR2, FR4, FR7, FR14, FR16, FR19, NFR13 |
-| **ApprovalRequest (Model & Schema)** | FR11, FR12, FR13, FR14, FR15, NFR20 |
-| **RunLog (Model & Schema)** | FR10, FR24, NFR11, NFR14 |
-| **Checkpoint (Model & Schema)** | FR17, NFR4, NFR11 |
-| **ConnectionManager (WebSocket Streamer)** | FR21, FR22, FR23, NFR2, NFR15 |
-| **TaskGraphPlan & TaskPlanItem (Pydantic)** | FR1, FR2, FR3, FR4, FR5, NFR22 |
-| **MCP Tool Registry (tools.py)** | FR8, FR9, FR10, NFR24 |
+| **[User (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR13, NFR6, NFR7, NFR8, NFR16 |
+| **[Agent (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR2, FR6, FR10, NFR9, NFR24 |
+| **[Workflow (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR1, FR3, FR11, FR18, FR27, NFR11 |
+| **[Task (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR2, FR4, FR7, FR14, FR16, FR19, NFR13 |
+| **[ApprovalRequest (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR11, FR12, FR13, FR14, FR15, NFR20 |
+| **[RunLog (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR10, FR24, NFR11, NFR14 |
+| **[Checkpoint (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR17, NFR4, NFR11 |
+| **[ConnectionManager (WebSocket Streamer)](../artifacts/crc-card-and-class-diagram.pdf)** | FR21, FR22, FR23, NFR2, NFR15 |
+| **[TaskGraphPlan & TaskPlanItem (Pydantic)](../artifacts/crc-card-and-class-diagram.pdf)** | FR1, FR2, FR3, FR4, FR5, NFR22 |
+| **[MCP Tool Registry (tools.py)](../artifacts/crc-card-and-class-diagram.pdf)** | FR8, FR9, FR10, NFR24 |
 
 ---
 
@@ -238,8 +240,8 @@ This section establishes formal bi-directional traceability between the system r
 
 | Artifact ID | Artifact Name | Requirement ID |
 | :---: | :--- | :--- |
-| **ACTIVITY 1.pdf** | Goal Formulation & DAG Synthesis Activity | FR1, FR2, FR3, FR4, FR5, FR26 |
-| **ACTIVITY 2.pdf** | Execution Engine & Parallel Scheduling Activity | FR7, FR8, FR9, FR16, FR17, FR18, NFR3, NFR4 |
+| **[ACTIVITY 1.pdf](../artifacts/ACTIVITY%201.pdf)** | Goal Formulation & DAG Synthesis Activity | FR1, FR2, FR3, FR4, FR5, FR26 |
+| **[ACTIVITY 2.pdf](../artifacts/ACTIVITY%202.pdf)** | Execution Engine & Parallel Scheduling Activity | FR7, FR8, FR9, FR16, FR17, FR18, NFR3, NFR4 |
 | **AD-03** | Human-in-the-Loop Review & Approval Gate Activity | FR11, FR12, FR13, FR14, FR15, NFR20 |
 | **AD-04** | Error Detection, Backoff & Downstream Retry Activity | FR19, FR20, NFR12, NFR13, NFR14 |
 | **AD-05** | Real-Time Telemetry Broadcasting Activity | FR21, FR22, FR23, FR24, FR25, NFR2 |
@@ -252,18 +254,18 @@ This section establishes formal bi-directional traceability between the system r
 This section catalogs all design diagrams, architecture blueprints, system proposals, and specification documents produced across both the midterm and final project phases for Team Athena. Hyperlinks point directly to the persistent repository artifacts.
 
 ### Requirements & Project Governance Documents
-* [Final Software Requirements Specification (Markdown)](docs/software_requirements_specification_final.md)
-* [Midterm Software Requirements Specification (Markdown)](docs/software_requirements_specification.md)
-* [System Request Document (PDF)](docs/System%20Request.pdf)
-* [Team Athena Midterm Presentation Slides (PDF)](docs/Team_Athena_Mid-Term%20Presentation.pdf)
-* [Formal Project Proposal Template (Markdown)](docs/proposal-template.md)
-* [Term Project Website (GitHub Pages Markdown)](index.md)
+* [Final Software Requirements Specification (Markdown)](software_requirements_specification_final.md)
+* [Midterm Software Requirements Specification (Markdown)](software_requirements_specification.md)
+* [System Request Document (PDF)](System%20Request.pdf)
+* [Team Athena Midterm Presentation Slides (PDF)](Team_Athena_Mid-Term%20Presentation.pdf)
+* [Formal Project Proposal Template (Markdown)](proposal-template.md)
+* [Term Project Website (GitHub Pages)](../index.md)
 
 ### Architectural & Design Diagrams
-* [Use Case Diagram 1 (PDF)](artifacts/use-case-diagram-1.pdf)
-* [Use Case Diagram 2 (PDF)](artifacts/use-case-diagram-2.pdf)
-* [Activity Diagram 1: DAG Synthesis (PDF)](artifacts/ACTIVITY%201.pdf)
-* [Activity Diagram 2: Execution Engine (PDF)](artifacts/ACTIVITY%202.pdf)
-* [CRC Card and Class Diagram (PDF)](artifacts/crc-card-and-class-diagram.pdf)
-* [Artifacts Catalog Readme (Markdown)](artifacts/README.md)
+* [Use Case Diagram 1 (PDF)](../artifacts/use-case-diagram-1.pdf)
+* [Use Case Diagram 2 (PDF)](../artifacts/use-case-diagram-2.pdf)
+* [Activity Diagram 1: DAG Synthesis (PDF)](../artifacts/ACTIVITY%201.pdf)
+* [Activity Diagram 2: Execution Engine (PDF)](../artifacts/ACTIVITY%202.pdf)
+* [CRC Card and Class Diagram (PDF)](../artifacts/crc-card-and-class-diagram.pdf)
+* [Artifacts Catalog Readme (Markdown)](../artifacts/README.md)
 
