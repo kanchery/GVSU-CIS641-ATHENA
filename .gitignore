@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Environment files
+.env
+
+# Database
+backend/athena.db
+*.db
+*.sqlite
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Temp & logs
+*.log
+.DS_Store
+
