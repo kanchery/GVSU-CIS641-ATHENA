@@ -104,23 +104,5 @@ Open **http://localhost:5173** in your web browser.
 
 ---
 
-## 4. Default Seed Credentials & RBAC Access Matrix
-
-| Role | Email | Password | Allowed Capabilities |
-| :--- | :--- | :--- | :--- |
-| **Admin** | `admin@athena.ai` | `admin123` | Full access: design, execute, configure agents, approve gates |
-| **Designer** | `designer@athena.ai` | `designer123` | Create goals, customize DAG topologies, configure agents |
-| **Manager** | `manager@athena.ai` | `manager123` | Run workflows, monitor live telemetry, inspect tokens |
-| **Approver** | `approver@athena.ai` | `approver123` | Human-in-the-loop decision gate: approve, edit, or reject |
-
-*The login page includes single-click demo role switcher buttons for instant evaluator access.*
-
----
-
-## 5. Five-Minute Evaluator Demo Script
-
-1. **Sign In**: Open `http://localhost:5173` and click **Admin** to log in instantly.
-2. **AI Goal Synthesis**: Go to the **Designer** tab, type `Prepare a detailed market analysis report about H&M Brand`, and click **AI Generate**. Watch the 4-node DAG generate on the React Flow canvas.
-3. **Execution & Real-Time Monitoring**: Click **Open Live Monitor**. Observe independent tasks executing in parallel, watch telemetry logs stream over WebSockets, and track token consumption.
 4. **Human Approval Gate**: When the `Reviewer` task completes generation, the workflow pauses with status `PAUSED`. An amber banner appears with a preview of the drafted report. Click **Approve & Finalize Report**.
 5. **View & Export Final Report**: Status changes to `COMPLETED`. Click **View Compiled Report** to view the rich, styled executive report with full table formatting, headers, and bullet points. Toggle between visual report and raw markdown source, or click **Download .md** to save the report locally.
