@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Project Overview
+## Project Overview
 
 Athena is an autonomous, full-stack AI agent workflow orchestration platform. Users input high-level, natural language goals, and an AI orchestrator automatically synthesizes an optimal Directed Acyclic Graph (DAG) of actionable tasks. Tasks are assigned to specialized autonomous agents (`Researcher`, `Analyst`, `Writer`, and `Reviewer`), which execute independent tasks concurrently in parallel waves while respecting strict dependency prerequisites.
 
@@ -20,7 +20,7 @@ Key platform features include:
 
 ---
 
-## 2. Directory Layout
+## Directory Layout
 
 ```
 .
@@ -56,7 +56,7 @@ Key platform features include:
 
 ---
 
-## 3. Installation & Run Instructions
+##  Installation & Run Instructions
 
 ### Prerequisites
 - Python 3.11+
@@ -103,6 +103,3 @@ npm run dev
 Open **http://localhost:5173** in your web browser.
 
 ---
-
-4. **Human Approval Gate**: When the `Reviewer` task completes generation, the workflow pauses with status `PAUSED`. An amber banner appears with a preview of the drafted report. Click **Approve & Finalize Report**.
-5. **View & Export Final Report**: Status changes to `COMPLETED`. Click **View Compiled Report** to view the rich, styled executive report with full table formatting, headers, and bullet points. Toggle between visual report and raw markdown source, or click **Download .md** to save the report locally.
