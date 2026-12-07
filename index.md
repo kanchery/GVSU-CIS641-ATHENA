@@ -1,8 +1,8 @@
 # Autonomous AI Agent Workflow Orchestration Platform
 
-**Course:** CIS 641 — System Analysis and Design
-**Team:** Athena  
-**Team Member:** Yogesh Aravind Karthikeya Kancherla  
+**Course:** CIS 641 — System Analysis and Design<br>
+**Team:** Athena<br>
+**Team Member:** Yogesh Aravind Karthikeya Kancherla<br>
 **GitHub Repository:** [https://github.com/kanchery/GVSU-CIS641-ATHENA](https://github.com/kanchery/GVSU-CIS641-ATHENA)
 
 ---
