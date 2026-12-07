@@ -1,6 +1,6 @@
 # Team Athena — Autonomous AI Agent Workflow Orchestration Platform
 
-**Course:** CIS 641 — Software Engineering  
+**Course:** CIS 641 — System Analysis and Design  
 **Institution:** Grand Valley State University  
 **Team Member:** Yogesh Aravind Karthikeya Kancherla  
 
