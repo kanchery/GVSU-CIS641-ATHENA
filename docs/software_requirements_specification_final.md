@@ -16,11 +16,11 @@ This section details the formal specifications governing the Athena Autonomous A
 
 | ID | Requirement |
 | :---: | :--- |
-| **FR1** | The orchestrator shall accept arbitrary natural-language goal statements from an authenticated user and decompose the goal into a Directed Acyclic Graph (DAG) consisting of discrete, actionable tasks. |
+| **FR1** | The orchestrator shall accept supported input, a natural-language goal statements from an authenticated user and decompose the goal into a Directed Acyclic Graph (DAG) consisting of discrete, actionable tasks. |
 | **FR2** | The orchestrator shall automatically assign each synthesized task to an appropriate specialized agent type (`Researcher`, `Analyst`, `Writer`, or `Reviewer`) based on semantic task description and agent capability profiles. |
 | **FR3** | The orchestrator shall validate every synthesized task graph prior to execution to verify the absence of circular dependencies using Kahn's topological sort algorithm, rejecting graphs with cycle detection errors. |
 | **FR4** | The orchestrator shall verify that all prerequisite identifiers specified in task dependency lists exist within the current plan, returning descriptive validation errors if dangling or self-referential dependencies are detected. |
-| **FR5** | The orchestrator shall employ an automated feedback correction loop that resubmits validation failure diagnostics back to the Groq LLM up to three attempts before aborting execution. |
+| **FR5** | The orchestrator shall employ an automated feedback correction loop that resubmits validation failure diagnostics back to the Groq LLM up to three total generation attempts before aborting execution. |
 
 ### 2. Autonomous Agent Execution & Context Propagation
 
