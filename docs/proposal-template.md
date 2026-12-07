@@ -11,7 +11,7 @@ The Autonomous AI Agent Workflow Orchestration Platform enables organizations to
 * **LLM providers:** OpenAI API for agent reasoning and orchestration, with function/tool calling
 * **Backend:** Python with FastAPI for the orchestration engine and REST/WebSocket APIs
 * **Agent and workflow frameworks:** LangGraph, Model Context Protocol (MCP)
-* **Database:** SQlite
+* **Database:** SQLite
 * **Frontend:** React with TypeScript 
 * **Auth and permissions:** JWT-based authentication with role-based access control
 
