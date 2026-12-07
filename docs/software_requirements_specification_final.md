@@ -268,4 +268,5 @@ This section catalogs all design diagrams, architecture blueprints, system propo
 * [Activity Diagram 2: Execution Engine (PDF)](../artifacts/ACTIVITY%202.pdf)
 * [CRC Card and Class Diagram (PDF)](../artifacts/crc-card-and-class-diagram.pdf)
 * [Artifacts Catalog Readme (Markdown)](../artifacts/README.md)
+* [Class And Object Diagram (PDF)](../artifacts/Class%20And%20Object%20Diagram.pdf)
 
