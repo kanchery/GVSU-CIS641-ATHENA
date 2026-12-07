@@ -4,14 +4,14 @@ Team members: Yogesh Aravind Karthikeya Kancherla
 
 # Introduction
 
-The Autonomous AI Agent Workflow Orchestration Platform enables organizations to create and manage multiple AI agents that collaborate on complex multi-step tasks. Users provide a high-level goal and an AI orchestrator breaks it into smaller tasks and assigns them to specialized agents. The platform manages task dependencies and supports sequential or parallel execution. It also provides workflow visualization and agent configuration and access control and real-time monitoring and error handling. High-impact actions can be paused for human approval before execution. The platform will be validated using a realistic research-and-report workflow. In this workflow one agent gathers relevant sources and another analyzes the collected information while a third agent prepares a summary. A reviewer agent then evaluates the generated output before the workflow proceeds to final human approval.
+The Autonomous AI Agent Workflow Orchestration Platform enables organizations to create and manage multiple AI agents that collaborate on complex multi-step tasks. Users provide a high-level goal and an AI orchestrator breaks it into smaller tasks and assigns them to specialized agents. The platform manages task dependencies and supports sequential or parallel execution. It also provides workflow visualization, agent configuration, access control, real-time monitoring and error handling. High-impact actions can be paused for human approval before execution. The platform will be validated using a realistic research-and-report workflow. In this workflow one agent gathers relevant sources and another analyzes the collected information while a third agent prepares a summary. A reviewer agent then evaluates the generated output before the workflow proceeds to final human approval.
 
 # Anticipated Technologies
 
 * **LLM providers:** OpenAI API for agent reasoning and orchestration, with function/tool calling
 * **Backend:** Python with FastAPI for the orchestration engine and REST/WebSocket APIs
 * **Agent and workflow frameworks:** LangGraph, Model Context Protocol (MCP)
-* **Database:** Sqlite
+* **Database:** SQlite
 * **Frontend:** React with TypeScript 
 * **Auth and permissions:** JWT-based authentication with role-based access control
 
@@ -80,7 +80,7 @@ Nov 18 – Dec 2	Integration testing, end-to-end demo workflows, and bug
 * **Task decomposition quality:** The orchestrator may split goals poorly or create circular or missing dependencies. We will validate task graphs before execution and allow human edits.
 * **Cost and latency:** Many agent calls can become slow and expensive. We will cap steps and tokens per run, cache results where possible, and use smaller models for simple tasks.
 * **Error propagation:** One failed or incorrect step can corrupt downstream tasks. We will use checkpointing, per-step validation, and partial re-runs.
-* **Security and safety:** Autonomous agents with tool access can take harmful or unintended actions, and are vulnerable to prompt injection.We will limit agent permissions and require human approval for important actions. 
+* **Security and safety:** Autonomous agents with tool access can take harmful or unintended actions, and are vulnerable to prompt injection. We will limit agent permissions and require human approval for important actions. 
 
 
 
