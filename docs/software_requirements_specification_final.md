@@ -219,7 +219,7 @@ This section establishes formal bi-directional traceability between the system r
 
 ## Class Diagram Traceability
 
-*Refer to the complete design diagram in [CRC Card and Class Diagram (PDF)](../artifacts/crc-card-and-class-diagram.pdf).*
+*Refer to the [CRC Card and Class Diagram (PDF)](../artifacts/crc-card-and-class-diagram.pdf) and the [Class and Object Diagram (PDF)](../artifacts/Class%20And%20Object%20Diagram.pdf) for the design references used in this table.*
 
 | Artifact Name | Requirement ID |
 | :---: | :--- |
@@ -227,7 +227,7 @@ This section establishes formal bi-directional traceability between the system r
 | **[Agent (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR2, FR6, FR10, NFR9, NFR24 |
 | **[Workflow (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR1, FR3, FR11, FR18, FR27, NFR11 |
 | **[Task (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR2, FR4, FR7, FR14, FR16, FR19, NFR13 |
-| **[ApprovalRequest (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR11, FR12, FR13, FR14, FR15, NFR20 |
+| **[ApprovalRequest (Model & Schema)](../artifacts/Class%20And%20Object%20Diagram.pdf)** | FR11, FR12, FR13, FR14, FR15, NFR20 |
 | **[RunLog (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR10, FR24, NFR11, NFR14 |
 | **[Checkpoint (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR17, NFR4, NFR11 |
 | **[ConnectionManager (WebSocket Streamer)](../artifacts/crc-card-and-class-diagram.pdf)** | FR21, FR22, FR23, NFR2, NFR15 |
