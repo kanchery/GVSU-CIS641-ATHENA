@@ -1,4 +1,4 @@
-# Software Requirements Specification
+# Midterm Software Requirements Specification
 
 ## Project Information
 
