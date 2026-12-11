@@ -143,60 +143,92 @@ Performance and accessibility measurements are acceptance targets for system eva
 
 ---
 
-
 # Change Management Plan
 
-### Context and Objectives
-The deployment of the Athena Autonomous AI Agent Workflow Orchestration Platform represents a fundamental transition from manual, linear knowledge-worker workflows to autonomous, parallel multi-agent task pipelines. While the software delivers documented 4x to 10x reductions in report drafting latency and research synthesis, organizational adoption often faces skepticism regarding AI accuracy, data governance, loss of oversight, and operational complexity. 
+The purpose of this change management plan is to support the gradual adoption of Athena within an organizational environment. Athena introduces an AI-assisted approach to workflow execution, allowing employees to automate multi-step tasks while maintaining visibility and human oversight. The adoption process will focus on employee training, integration with existing business processes, and continuous technical support.
 
-This Change Management Plan provides an exhaustive, point-by-point roadmap for embedding Athena into corporate operations, systematically addressing employee education, technical integration, and governance protocols.
+## Phase 1: Employee Training and Adoption
 
----
+### 1. Role-Based Training
 
-### Phase 1: Comprehensive Education & Cultural Enablement
+Employees will receive training based on their responsibilities within Athena.
 
-1. **Role-Tailored Training Tracks**:
-   - **Track A: Executive Approvers & Domain Specialists (1-Hour Seminar)**: Focuses exclusively on the Human-in-the-Loop Approval Gate. Approvers are trained to review compiled agent outputs, edit draft sections directly within the approval dialog, and evaluate fact-checking citations. Emphasizes that Athena serves as an *intelligence amplifier*, preserving human oversight for all outward-facing or high-impact actions.
-   - **Track B: Workflow Designers & Analysts (Half-Day Hands-on Workshop)**: Trains analysts to formulate high-level orchestration prompts in the Designer canvas, customize agent system prompts, configure temperature sliders, and set tool whitelists.
-   - **Track C: System Administrators & DevOps (Technical Deep-Dive)**: Focuses on JWT secret management, Groq rate-limiting semaphore tuning, SQLite database maintenance, and MCP tool endpoint integrations.
+- **Administrators:** Manage agent configurations, user roles, application settings, and system maintenance.
+- **Workflow Designers:** Create workflows from natural-language goals, inspect generated task graphs, and configure AI agents.
+- **Workflow Managers:** Monitor workflow execution, review task progress, and manage task recovery.
+- **Approvers:** Review generated outputs and approve, edit, or reject tasks requiring human approval.
 
-2. **The "Athena Sandbox" Simulation Drills**:
-   Prior to production rollout, all department units participate in a controlled 45-minute simulation drill. Staff run a mock company research goal (`Analyze Competitor Landscape and Draft Briefing`), observe independent tasks executing in parallel, trigger a simulated approval gate pause, edit the payload, and export the finalized Markdown report. Hands-on exposure directly dispels fear of the "black box."
+Training will include practical demonstrations so that employees understand their responsibilities and how to use the platform effectively.
 
-3. **Athena Quick-Reference Portal & Super-User Champions**:
-   - Deliver laminated single-page "Quick Reference Cards" detailing the 5-step workflow lifecycle and demo role switcher.
-   - Identify two "Athena Champions" per operational team who receive advanced instruction and act as embedded peer mentors for daily support.
+### 2. Hands-On Workshops
 
----
+Employees will participate in guided workshops using sample business scenarios. For example, users can generate a workflow that analyzes a business problem, assigns tasks to appropriate AI agents, and produces a compiled report.
 
-### Phase 2: Enterprise Ecosystem & Software Integration
+During these sessions, employees will practice workflow generation, parallel task execution, monitoring, human approval, and report export. Sample or non-sensitive information will be used during initial training.
 
-1. **REST API Gateway & Workflow Trigger Bridges**:
-   Athena provides standard HTTP endpoints (`POST /workflows`, `GET /workflows/{id}/report`) that integrate directly with enterprise schedulers (e.g., Apache Airflow, GitHub Actions, or cron). Nightly compliance reports, technical literature surveys, and competitor news summaries can be generated autonomously on schedule.
+### 3. Gradual Adoption
 
-2. **Model Context Protocol (MCP) Enterprise Tool Connectors**:
-   Athena's tools architecture conforms to the official Model Context Protocol (MCP). Organizations can extend the tool registry (`tools.py`) to interface with proprietary corporate databases, internal Confluence spaces, Jira ticket systems, or enterprise document search APIs, governed by per-agent permission whitelists.
+Athena will initially be introduced to a small pilot group. The group will evaluate the usefulness of generated reports, ease of use, and workflow reliability.
 
-3. **Enterprise Identity & Access Bridge (SSO)**:
-   While Athena includes built-in JWT authentication with `bcrypt` encryption, the authentication middleware in `main.py` is architected to link seamlessly with enterprise SAML/OAuth2 providers (Okta, Azure Active Directory, Google Workspace). Users log in using corporate credentials and are mapped automatically to Athena roles (`admin`, `designer`, `manager`, `approver`).
-
-4. **Webhook Notification Dispatchers**:
-   Integrate event dispatchers within `executor.py` to push alerts to corporate Slack or Microsoft Teams channels whenever a workflow reaches an approval gate or finishes report generation, minimizing dashboard polling.
+Feedback from the pilot will guide improvements before the platform is introduced to additional departments. Installation instructions, demonstrations, and project documentation will provide continued support for new users.
 
 ---
 
-### Phase 3: Issue Resolution, Quality Assurance & Support Governance
+## Phase 2: Business and Software Integration
 
-1. **Three-Tier Support SLA Matrix**:
-   - **Tier 1 (Local Champions / Helpdesk)**: Resolves login issues, prompt guidance, and browser visualization questions. Target resolution: < 30 minutes.
-   - **Tier 2 (Integration Engineers)**: Investigates MCP tool connection failures, Groq API rate limits (HTTP 429), and workflow pause states. Target resolution: < 2 hours.
-   - **Tier 3 (Core Athena Engineering Team)**: Addresses orchestrator DAG validation anomalies, database checkpoint recovery, or executor concurrency bugs. Target resolution: < 8 hours.
+### 1. Application Setup and Deployment
 
-2. **Automated Telemetry & Self-Healing Backoff**:
-   The built-in WebSocket telemetry and `RunLog` table continuously capture all agent actions and tool executions. If the Groq API throttles requests under peak load, Athena's semaphore and backoff logic automatically sleep and retry, insulating end-users from intermittent cloud provider interruptions.
+The technical team will configure Athena using its Python backend, React frontend, SQLite database, and Groq API connection.
 
-3. **Blameless Incident Postmortems & Feedback Forum**:
-   Any workflow execution failure or prompt injection alert triggers an automated entry in `RunLog`. Weekly operational reviews assess logged errors, review agent token consumption metrics, and refine system prompts. A dedicated internal feedback channel allows staff to vote on new agent specializations and MCP tool integrations.
+The initial deployment will follow the installation instructions provided in the project repository. The technical team will manage application configuration, API credentials, database maintenance, and software dependencies.
+
+### 2. Integration with Existing Business Processes
+
+Athena can support activities such as information analysis, report preparation, document review, and structured task coordination.
+
+Its FastAPI backend provides REST endpoints for workflow creation, execution monitoring, approval management, and report retrieval. These endpoints provide a foundation for connecting Athena with existing organizational applications as integration needs arise.
+
+Generated Markdown reports can be downloaded and shared through existing organizational documentation and reporting channels.
+
+### 3. Access Control and Data Management
+
+Employees will use application roles appropriate to their organizational responsibilities. JWT-based authentication and role-specific authorization will support controlled access to protected system operations.
+
+The technical team will establish policies for API credentials, sensitive information, database backups, and AI-generated content. Human approval will be included in workflows where generated outputs require review before completion.
+
+### 4. Future Integration Opportunities
+
+Additional integrations with organizational databases, document management systems, notification services, and external tools may be introduced based on business requirements.
+
+Each proposed integration will be evaluated for compatibility, security, cost, and organizational value before implementation.
+
+---
+
+## Phase 3: Issue Resolution and Continuous Improvement
+
+### 1. Issue Reporting and Tracking
+
+Employees will report technical issues and improvement suggestions through an established support channel.
+
+Each issue will include a description, steps to reproduce it, expected behavior, and relevant screenshots or error messages when available. The technical team will prioritize issues based on their severity and impact on business operations.
+
+### 2. System Monitoring and Troubleshooting
+
+Athena's workflow monitor, execution logs, task status indicators, and token usage metrics will assist the technical team in identifying workflow execution problems.
+
+Available retry mechanisms and selective task recovery will support troubleshooting and reduce unnecessary repetition of completed work. API rate limits, configuration errors, and application issues will be investigated using the relevant logs and system information.
+
+### 3. Testing and Issue Resolution
+
+Reported issues will be reproduced in a controlled development environment. After implementing a correction, the technical team will verify the affected functionality and check related workflow behavior before releasing the update.
+
+Changes will be documented in the GitHub repository to maintain a record of improvements and resolved issues.
+
+### 4. Continuous Feedback and Evaluation
+
+Regular feedback sessions will help identify improvements in agent configuration, workflow generation, report quality, and user experience.
+
+The organization will evaluate adoption using factors such as user satisfaction, workflow completion rates, report quality, and recurring technical issues. These findings will guide future development and support the long-term adoption of Athena.
 
 ---
 
