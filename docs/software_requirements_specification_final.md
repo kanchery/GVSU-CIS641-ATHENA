@@ -10,69 +10,72 @@ This section details the formal specifications governing the Athena Autonomous A
 
 ---
 
+
 ## Functional Requirements
 
 ### 1. AI Orchestration & Dynamic DAG Synthesis
 
 | ID | Requirement |
 | :---: | :--- |
-| **FR1** | The orchestrator shall accept supported input, a natural-language goal statements from an authenticated user and decompose the goal into a Directed Acyclic Graph (DAG) consisting of discrete, actionable tasks. |
-| **FR2** | The orchestrator shall automatically assign each synthesized task to an appropriate specialized agent type (`Researcher`, `Analyst`, `Writer`, or `Reviewer`) based on semantic task description and agent capability profiles. |
-| **FR3** | The orchestrator shall validate every synthesized task graph prior to execution to verify the absence of circular dependencies using Kahn's topological sort algorithm, rejecting graphs with cycle detection errors. |
-| **FR4** | The orchestrator shall verify that all prerequisite identifiers specified in task dependency lists exist within the current plan, returning descriptive validation errors if dangling or self-referential dependencies are detected. |
-| **FR5** | The orchestrator shall employ an automated feedback correction loop that resubmits validation failure diagnostics back to the Groq LLM up to three total generation attempts before aborting execution. |
+| **FR1** | The orchestrator shall accept a natural-language goal from an authenticated user with workflow creation permissions and generate a Directed Acyclic Graph (DAG) of actionable tasks. |
+| **FR2** | The orchestrator shall assign generated tasks to suitable AI agents, including Researcher, Analyst, Writer, and Reviewer, based on their responsibilities. |
+| **FR3** | The orchestrator shall validate generated task graphs using Kahn's algorithm to detect and reject circular dependencies. |
+| **FR4** | The orchestrator shall detect missing dependencies, self-referencing dependencies, duplicate task identifiers, and invalid agent assignments. |
+| **FR5** | The orchestrator shall return graph validation errors to the LLM for correction, allowing up to three total plan generation attempts. |
 
 ### 2. Autonomous Agent Execution & Context Propagation
 
 | ID | Requirement |
 | :---: | :--- |
-| **FR6** | The system shall execute specialized agents (`agent-researcher`, `agent-analyst`, `agent-writer`, `agent-reviewer`) with dedicated system prompts, distinct temperature settings, and model configurations (`openai/gpt-oss-20b`). |
-| **FR7** | The execution engine shall automatically gather and format all completed outputs from upstream prerequisite tasks and inject them into the execution prompt of downstream dependent agents. |
-| **FR8** | The execution engine shall sanitize all tool outputs and external data by escaping prompt injection markers and encapsulating content within explicit `<untrusted_tool_output>` XML boundary tags. |
-| **FR9** | The system shall query an internal execution cache prior to tool execution and immediately return cached results for identical tool names and parameter combinations without invoking external services. |
-| **FR10** | The system shall enforce per-agent tool permission whitelists (`allowed_tools`), immediately aborting unauthorized tool calls and logging security warning events to the persistent run log. |
+| **FR6** | The system shall execute specialized AI agents using their configured system prompts, model settings, and temperature values. |
+| **FR7** | The execution engine shall pass completed prerequisite task outputs to dependent agents as execution context. |
+| **FR8** | The tool execution module shall filter recognized prompt injection patterns from successful tool responses and enclose the results within `<untrusted_tool_output>` tags. |
+| **FR9** | The system shall maintain an in-memory tool response cache and reuse cached results for identical tool requests. |
+| **FR10** | The system shall enforce per-agent tool permission lists and record unauthorized tool execution attempts in the run logs. |
 
 ### 3. Human-in-the-Loop Approval & Governance
 
 | ID | Requirement |
 | :---: | :--- |
-| **FR11** | The workflow engine shall evaluate task configurations and pause the entire workflow into a `paused` state whenever a task designated with `requires_approval=True` (e.g., final quality review) finishes generation. |
-| **FR12** | The system shall create an associated `ApprovalRequest` record containing task output, pending action description, and timestamp whenever an approval gate is triggered. |
-| **FR13** | The system shall provide an approval inbox allowing users possessing `approver` or `admin` roles to inspect pending task artifacts, complete with visual markdown rendering. |
-| **FR14** | The system shall permit authorized approvers to directly modify the output payload of a paused task prior to approving, persisting the edited text as the official task output. |
-| **FR15** | The system shall resume workflow execution and transition downstream dependent tasks from `pending` to `running` immediately upon receiving an approval or edit-and-approve decision. |
+| **FR11** | The workflow engine shall pause further task scheduling when a task requiring human approval reaches the `waiting_approval` state. |
+| **FR12** | The system shall create a pending approval request associated with the relevant task and provide its output for human review. |
+| **FR13** | The system shall allow authorized administrators, approvers, and managers to view pending approval requests. |
+| **FR14** | The system shall allow administrators and approvers to approve, edit and approve, or reject a pending task output. |
+| **FR15** | The system shall resume workflow execution following approval or edit and approval, and update task and workflow statuses according to the approval decision. |
 
 ### 4. Parallel Scheduling, Checkpointing & Fault Recovery
 
 | ID | Requirement |
 | :---: | :--- |
-| **FR16** | The execution engine shall identify all independent pending tasks whose prerequisites have successfully completed and execute them concurrently in parallel waves using asynchronous concurrency (`asyncio.gather`). |
-| **FR17** | The system shall record a persistent `Checkpoint` in the SQLite database upon the successful completion of each individual task, preserving task output, token usage, and completion timestamp. |
-| **FR18** | The system shall enforce a hard execution budget cap of 25 scheduling steps and 50,000 cumulative tokens per workflow run, safely terminating executions that exceed these boundaries. |
-| **FR19** | The system shall automatically retry failed task executions up to three attempts utilizing exponential backoff intervals (1.5^attempt seconds) before marking the task status as `failed`. |
-| **FR20** | The system shall provide a selective retry endpoint that allows an operator to reset a failed task and its transitive downstream dependencies back to `pending` while preserving unaffected upstream checkpoints. |
+| **FR16** | The execution engine shall identify independent tasks whose prerequisites have completed successfully and execute them concurrently using `asyncio.gather`. |
+| **FR17** | The execution engine shall persist task outputs and token usage through SQLite checkpoints for tasks completed directly by the execution engine. |
+| **FR18** | The execution engine shall manage workflow execution using a 25-iteration scheduling limit per execution invocation and a 50,000-token monitoring threshold. |
+| **FR19** | The execution engine shall attempt a task up to three times, applying exponential backoff between failed attempts before marking the task as failed. |
+| **FR20** | The system shall support selective task recovery by resetting the selected task and its dependent tasks while preserving unaffected task results. |
 
 ### 5. Real-Time Telemetry & WebSocket Streaming
 
 | ID | Requirement |
 | :---: | :--- |
-| **FR21** | The backend shall establish persistent bi-directional WebSocket connections at `/ws/workflows/{id}` to stream live task state transitions, log events, and token consumption to connected clients. |
-| **FR22** | The WebSocket manager shall handle periodic keep-alive heartbeat ping/pong frames and automatically purge disconnected client sockets without degrading server throughput. |
-| **FR23** | The frontend dashboard shall render live status badges dynamically mapped to task states: `pending` (slate), `running` (pulsing blue), `waiting_approval` (amber), `success` (green), and `failed` (rose). |
-| **FR24** | The system shall append chronological execution events to the `RunLog` table categorized by log levels (`INFO`, `WARNING`, `ERROR`) and broadcast them instantaneously to the live telemetry stream. |
-| **FR25** | The system shall calculate and display cumulative workflow token consumption and task completion ratios (`completed / total`) in real-time across the top monitor navigation bar. |
+| **FR21** | The backend shall provide a WebSocket endpoint for streaming workflow and task status updates to connected clients. |
+| **FR22** | The WebSocket manager shall respond to heartbeat messages and remove disconnected clients from its connection list. |
+| **FR23** | The frontend shall display task status indicators for pending, running, waiting for approval, successful, and failed tasks. |
+| **FR24** | The system shall record execution events in the RunLog table with timestamps and severity levels, and make these logs available through the workflow API. |
+| **FR25** | The workflow monitor shall display cumulative task token usage and the ratio of successfully completed tasks to total tasks. |
 
 ### 6. Interactive Visualizer & Report Synthesis
 
 | ID | Requirement |
 | :---: | :--- |
-| **FR26** | The platform shall provide an interactive React Flow canvas allowing operators to visually inspect nodes, directed dependency edges, assigned agent badges, and human gate indicators. |
-| **FR27** | The system shall automatically aggregate all completed agent outputs across the workflow into a unified executive Markdown report accessible via `/workflows/{id}/report`. |
-| **FR28** | The frontend dashboard shall incorporate a client-side Markdown compiler (`marked`) with GitHub Flavored Markdown (GFM) support to render tables, headers, and code fences. |
-| **FR29** | The report viewer modal shall provide a synchronized view toggle allowing operators to switch seamlessly between a styled visual report and the raw Markdown source code. |
-| **FR30** | The platform shall provide one-click client-side export utilities enabling users to copy the synthesized report to the system clipboard or download it as an `.md` file. |
+| **FR26** | The system shall provide a React Flow canvas for visualizing workflow tasks, dependencies, assigned agents, and approval gate indicators. |
+| **FR27** | The system shall compile recorded agent outputs and workflow status into a unified Markdown report accessible through the workflow report endpoint. |
+| **FR28** | The frontend shall render Markdown content, including headings, lists, tables, and code blocks, using the marked library. |
+| **FR29** | The report viewer shall allow users to switch between the rendered report and its raw Markdown representation. |
+| **FR30** | The report viewer shall allow users to copy the report to the clipboard or download it as a Markdown file. |
 
 ---
+
+
 
 ## Non-Functional Requirements
 
@@ -80,63 +83,66 @@ This section details the formal specifications governing the Athena Autonomous A
 
 | ID | Requirement |
 | :---: | :--- |
-| **NFR1** | The backend REST API endpoints shall respond to non-LLM read and CRUD requests within a 95th percentile latency of less than 200 milliseconds under normal operating conditions. |
-| **NFR2** | The WebSocket telemetry pipeline shall broadcast state transition messages to connected browser clients within 500 milliseconds of database transaction commit. |
-| **NFR3** | The LLM gateway shall throttle concurrent external API requests through an internal semaphore restricted to 2 parallel calls to prevent bursting tier limits on the Groq API platform. |
-| **NFR4** | The database layer shall execute task checkpointing transactions and run log insertions in under 50 milliseconds using SQLite WAL (Write-Ahead Logging) mode. |
-| **NFR5** | The React Flow visualization canvas shall maintain smooth rendering performance at 60 frames per second when displaying workflows containing up to 50 nodes and 100 dependency edges. |
+| **NFR1** | The backend shall target a response time below 200 milliseconds at the 95th percentile for non-LLM API requests under normal local operating conditions. |
+| **NFR2** | The WebSocket telemetry system shall target delivery of workflow and task status updates within 500 milliseconds of the corresponding database update. |
+| **NFR3** | The LLM gateway shall limit concurrent inference operations to two using an asynchronous semaphore to manage API request load. |
+| **NFR4** | The database layer shall use SQLite for task checkpoints and execution logs, targeting transaction times below 50 milliseconds under normal local operating conditions. |
+| **NFR5** | The React Flow canvas shall target smooth rendering at 60 frames per second when displaying workflows containing up to 50 nodes and 100 dependency edges. |
 
 ### 2. Security, Authentication & Role-Based Access Control (RBAC)
 
 | ID | Requirement |
 | :---: | :--- |
-| **NFR6** | The platform shall authenticate all API requests via JSON Web Tokens (JWT) signed with HMAC-SHA256, rejecting expired, malformed, or missing tokens with an HTTP 401 Unauthorized status. |
-| **NFR7** | The system shall enforce Role-Based Access Control (RBAC) across four discrete roles: `admin` (full system access), `designer` (workflow/agent authoring), `manager` (monitoring/execution), and `approver` (human gates). |
-| **NFR8** | The system shall hash all stored user passwords using `bcrypt` with unique cryptographic salts, ensuring raw plaintext passwords are never recorded in database tables or logs. |
-| **NFR9** | All external secrets, credentials, and API tokens (`GROQ_API_KEY`, `JWT_SECRET`) shall be loaded strictly from local environment variables, with explicit `.gitignore` exclusion. |
-| **NFR10** | The frontend markdown compiler and task inspector shall sanitize all raw strings to prevent Cross-Site Scripting (XSS) and injection vulnerabilities during in-browser HTML rendering. |
+| **NFR6** | The backend shall authenticate protected REST API requests using JSON Web Tokens (JWT) signed with HMAC-SHA256 and validate token expiration and user identity. |
+| **NFR7** | The system shall support role-based authorization for protected operations using four roles: Admin, Designer, Manager, and Approver. |
+| **NFR8** | The system shall store user passwords as salted bcrypt hashes in the database. |
+| **NFR9** | The application shall support environment-based configuration of the Groq API key and JWT signing secret, with the local `.env` file excluded from version control. |
+| **NFR10** | The report viewer shall sanitize generated HTML before displaying Markdown content in the browser to reduce cross-site scripting risks. |
 
 ### 3. Reliability, Fault Tolerance & Graceful Degradation
 
 | ID | Requirement |
 | :---: | :--- |
-| **NFR11** | The platform shall persist all workflow structures, task outputs, and execution logs to a persistent SQLite database, ensuring zero data loss upon backend service restarts. |
-| **NFR12** | In the event of a Groq API rate limit (HTTP 429), the LLM client shall parse the `retry-after` response header and execute exponential backoff up to 3 attempts before raising a fatal exception. |
-| **NFR13** | If an individual task permanently fails after retries, the execution engine shall safely halt dependent tasks while allowing non-dependent concurrent tasks to finish execution. |
-| **NFR14** | The system shall isolate individual agent runtime exceptions, recording structured error messages in the task record without crashing the parent FastAPI server process. |
-| **NFR15** | The WebSocket connection manager shall silently catch transmission exceptions on dropped client connections, automatically cleaning up stale connection references. |
+| **NFR11** | The system shall persist workflow definitions, task outputs, checkpoints, approval records, and execution logs in SQLite for retrieval across backend restarts. |
+| **NFR12** | The LLM gateway shall handle HTTP 429 rate-limit responses using retry delays based on exponential backoff or the available `Retry-After` header, with up to three outer retry-loop attempts. |
+| **NFR13** | The execution engine shall prevent dependent tasks from starting when their prerequisite tasks have permanently failed. |
+| **NFR14** | The execution engine shall handle agent execution exceptions and record the associated task errors for monitoring and recovery. |
+| **NFR15** | The WebSocket connection manager shall remove disconnected clients and handle message transmission exceptions. |
 
 ### 4. Usability, Human Factors & Accessibility
 
 | ID | Requirement |
 | :---: | :--- |
-| **NFR16** | The platform shall provide a single-click demo role switcher on the login screen, allowing evaluators to immediately log in as Admin, Designer, Manager, or Approver without manual typing. |
-| **NFR17** | The visual user interface shall feature a high-contrast dark-mode theme satisfying WCAG 2.1 AA standards (minimum contrast ratio of 4.5:1 for normal text). |
-| **NFR18** | Every workflow status and task state shall be dual-encoded using both color coding and recognizable iconography (`CheckCircle`, `Clock`, `AlertTriangle`, `XCircle`) for colorblind accessibility. |
-| **NFR19** | The interface shall provide responsive layouts optimized for desktop and laptop displays down to a minimum screen resolution of 1024 x 768 pixels. |
-| **NFR20** | All high-impact human approval gates shall display distinct amber warning indicators, clear descriptions of the pending decision, and structured action buttons (`Approve`, `Edit`, `Reject`). |
+| **NFR16** | The login interface shall provide quick-access demo accounts for Admin, Designer, Manager, and Approver roles. |
+| **NFR17** | The interface shall use a consistent dark-mode theme and target a minimum contrast ratio of 4.5:1 for normal text. |
+| **NFR18** | Running, completed, awaiting-approval, and failed task states shall be distinguishable through text labels, colors, and status icons. |
+| **NFR19** | The interface shall provide a desktop and laptop layout with scrollable workflow execution, monitoring, and report display areas. |
+| **NFR20** | Human approval requests shall be presented with clear descriptions, visual indicators, and action buttons for approval, editing, and rejection. |
 
 ### 5. Maintainability, Modularity & Code Quality
 
 | ID | Requirement |
 | :---: | :--- |
-| **NFR21** | The codebase shall maintain strict structural minimalism, limiting the backend implementation to core consolidated modules (`main.py`, `models.py`, `llm.py`, `orchestrator.py`, `executor.py`, `agents.py`, `tools.py`). |
-| **NFR22** | Python code shall utilize explicit type hints across all function signatures and Pydantic models for data interchange validation. |
-| **NFR23** | Frontend source code shall enforce strict TypeScript typing (`strict: true`) with zero compilation warnings during production Vite build execution. |
-| **NFR24** | The system shall isolate tool definitions within a standardized Model Context Protocol (MCP) server structure, enabling new tools to be registered via declarative dictionary entries. |
-| **NFR25** | The application shall function as a self-contained local installation without requiring external Docker daemons, cloud database clusters, or complex containerization runtimes. |
+| **NFR21** | The backend shall maintain modular source files for API handling, data models, LLM communication, orchestration, execution, agents, and tools. |
+| **NFR22** | The backend shall use Python type annotations and Pydantic models to support structured data validation and maintainability. |
+| **NFR23** | The frontend shall enable strict TypeScript checking and provide a production build through Vite. |
+| **NFR24** | The system shall maintain a centralized local tool registry that supports tool registration and per-agent permission enforcement. |
+| **NFR25** | The application shall support local installation using Python, Node.js, SQLite, and a configured Groq API key. |
 
 ### 6. Interoperability & Standards Compliance
 
 | ID | Requirement |
 | :---: | :--- |
-| **NFR26** | The backend REST API shall automatically generate interactive, OpenAPI 3.0-compliant Swagger documentation accessible at `/docs`. |
-| **NFR27** | All data exchanged over REST endpoints and WebSocket channels shall adhere strictly to RFC 8259 JSON specifications. |
-| **NFR28** | The LLM gateway shall interface with the Groq inference cloud utilizing the standardized OpenAI Python SDK specification with custom `base_url` routing. |
-| **NFR29** | Final executive reports generated by the platform shall conform to CommonMark and GitHub Flavored Markdown specifications. |
-| **NFR30** | The platform shall execute seamlessly across modern Chromium-based, Gecko-based, and WebKit-based web browsers (Chrome, Edge, Firefox, Safari). |
+| **NFR26** | The FastAPI backend shall provide automatically generated OpenAPI documentation through the `/docs` endpoint. |
+| **NFR27** | The system shall use JSON for REST API data exchange and structured WebSocket event messages. |
+| **NFR28** | The LLM gateway shall communicate with Groq through its OpenAI-compatible API using the OpenAI Python SDK. |
+| **NFR29** | The application shall generate Markdown report files and support GitHub Flavored Markdown rendering in the report viewer. |
+| **NFR30** | The application shall support operation through a modern desktop web browser, with Google Chrome as the primary demonstration environment. |
+
+Performance and accessibility measurements are acceptance targets for system evaluation. HTML sanitization under NFR10 is a security requirement that remains pending implementation in the current published version.
 
 ---
+
 
 # Change Management Plan
 
