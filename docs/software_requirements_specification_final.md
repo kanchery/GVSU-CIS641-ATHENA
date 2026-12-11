@@ -1,6 +1,7 @@
+
 # Overview
 
-This document serves as the final Software Requirements Specification (SRS) for the **Autonomous AI Agent Workflow Orchestration Platform (Team Athena)** developed for CIS 641 at Grand Valley State University. Its primary purpose is to establish an exhaustive, rigorous, and verifiable specification of the functional, operational, and non-functional capabilities of the system, fully aligned with the final production codebase. It establishes strict traceability between high-level architectural requirements, concrete software artifacts (use case diagrams, class diagrams, and activity diagrams), deployment governance, and an enterprise-grade change management plan that guarantees seamless organizational adoption.
+This document presents the final Software Requirements Specification (SRS) for the **Autonomous AI Agent Workflow Orchestration Platform (Team Athena)**, developed for CIS 641 at Grand Valley State University. It defines the functional and non-functional requirements of Athena, outlines a change management plan for organizational adoption, and establishes traceability between system requirements, design artifacts, and implementation components.
 
 ---
 
@@ -290,7 +291,7 @@ The following backend components support the structural design and provide addit
 | **[Checkpoint](../src/backend/models.py)** | FR17, FR20, NFR4, NFR11 |
 | **[ConnectionManager](../src/backend/main.py)** | FR21, FR22, NFR2, NFR15 |
 | **[TaskGraphPlan and TaskPlanItem](../src/backend/orchestrator.py)** | FR1, FR2, FR3, FR4, FR5, NFR22 |
-| **[Local Tool Registry](../src/backend/tools.py)** | FR8, FR9, FR10 |
+| **[Local Tool Registry](../src/backend/tools.py)** | FR8, FR9, FR10, NFR24 |
 
 ---
 
@@ -314,11 +315,10 @@ The following requirements are included in the final SRS but do not currently ha
 | FR26, FR27, FR28, FR29, FR30 | TBD |
 | NFR1, NFR5, NFR8, NFR9, NFR10 | TBD |
 | NFR16, NFR17, NFR19, NFR21 | TBD |
-| NFR23, NFR24, NFR25 | TBD |
+| NFR23, NFR25 | TBD |
 | NFR26, NFR27, NFR28, NFR29, NFR30 | TBD |
 
 ---
-
 
 # Software Artifacts
 
