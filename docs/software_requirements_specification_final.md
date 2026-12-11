@@ -200,73 +200,118 @@ This section establishes formal bi-directional traceability between the system r
 
 ---
 
+
 ## Use Case Diagram Traceability
+
+The following table maps the 12 use cases represented in the two use case diagrams to their corresponding functional and non-functional requirements.
 
 | Artifact ID | Artifact Name | Requirement ID |
 | :---: | :--- | :--- |
-| **[UC-01](../artifacts/use-case-diagram-1.pdf)** | User Authentication & Role Selection | FR13, NFR6, NFR7, NFR8, NFR16 |
-| **[UC-02](../artifacts/use-case-diagram-1.pdf)** | Enter High-Level Goal Prompt | FR1, NFR19 |
-| **[UC-03](../artifacts/use-case-diagram-1.pdf)** | AI Orchestrator Synthesizes Task DAG | FR1, FR2, FR3, FR4, FR5 |
-| **[UC-04](../artifacts/use-case-diagram-1.pdf)** | Visual Workflow Designer Canvas | FR26, NFR5, NFR17, NFR18 |
-| **[UC-05](../artifacts/use-case-diagram-1.pdf)** | Agent Configuration & Tool Permissions | FR6, FR10, NFR9, NFR24 |
-| **[UC-06](../artifacts/use-case-diagram-2.pdf)** | Parallel Task Execution & Tool Calls | FR7, FR8, FR9, FR16, NFR3 |
-| **[UC-07](../artifacts/use-case-diagram-2.pdf)** | Human Approval Gate Decision | FR11, FR12, FR13, FR14, FR15, NFR20 |
-| **[UC-08](../artifacts/use-case-diagram-2.pdf)** | Real-Time Monitoring & Telemetry Stream | FR21, FR22, FR23, FR24, FR25, NFR2 |
-| **[UC-09](../artifacts/use-case-diagram-2.pdf)** | Task Failure Retry & Downstream Rerun | FR19, FR20, NFR12, NFR13, NFR14 |
-| **[UC-10](../artifacts/use-case-diagram-2.pdf)** | Compile & Download Executive Markdown Report | FR27, FR28, FR29, FR30, NFR10, NFR29 |
+| **[UC-01](../artifacts/use-case-diagram-1.pdf)** | Create Workflow | FR1, NFR7 |
+| **[UC-02](../artifacts/use-case-diagram-1.pdf)** | Add Tasks | FR1, FR2, FR3, FR4, FR5 |
+| **[UC-03](../artifacts/use-case-diagram-1.pdf)** | Configure Agents | FR6, FR10 |
+| **[UC-04](../artifacts/use-case-diagram-1.pdf)** | Set Permissions | FR10 |
+| **[UC-05](../artifacts/use-case-diagram-1.pdf)** | Set Approval Requirements | FR11 |
+| **[UC-06](../artifacts/use-case-diagram-1.pdf)** | Assign Tools to Agents | FR10 |
+| **[UC-07](../artifacts/use-case-diagram-2.pdf)** | Start Workflow | FR16 |
+| **[UC-08](../artifacts/use-case-diagram-2.pdf)** | Monitor Workflow | FR21, FR22, FR24, FR25, NFR2, NFR15 |
+| **[UC-09](../artifacts/use-case-diagram-2.pdf)** | View Task Status | FR23, FR25, NFR18 |
+| **[UC-10](../artifacts/use-case-diagram-2.pdf)** | Retry Failed Task | FR19, FR20, NFR12, NFR13, NFR14 |
+| **[UC-11](../artifacts/use-case-diagram-2.pdf)** | Execute Tasks | FR6, FR7, FR8, FR9, FR10, FR16, FR17, FR18, NFR3 |
+| **[UC-12](../artifacts/use-case-diagram-2.pdf)** | Request Approval | FR11, FR12, FR13, FR14, FR15, NFR20 |
+
+In the final implementation, task generation, dependency configuration, and approval gate selection are automated through the AI orchestrator.
 
 ---
 
+
 ## Class Diagram Traceability
 
-*Refer to the [CRC Card and Class Diagram (PDF)](../artifacts/crc-card-and-class-diagram.pdf) and the [Class and Object Diagram (PDF)](../artifacts/Class%20And%20Object%20Diagram.pdf) for the design references used in this table.*
+Refer to the [CRC Card and Rough Class Diagram (PDF)](../artifacts/crc-card-and-class-diagram.pdf) and the [Class and Object Diagram (PDF)](../artifacts/Class%20And%20Object%20Diagram.pdf) for the structural design of Athena.
 
 | Artifact Name | Requirement ID |
-| :---: | :--- |
-| **[User (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR13, NFR6, NFR7, NFR8, NFR16 |
-| **[Agent (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR2, FR6, FR10, NFR9, NFR24 |
-| **[Workflow (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR1, FR3, FR11, FR18, FR27, NFR11 |
-| **[Task (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR2, FR4, FR7, FR14, FR16, FR19, NFR13 |
-| **[ApprovalRequest (Model & Schema)](../artifacts/Class%20And%20Object%20Diagram.pdf)** | FR11, FR12, FR13, FR14, FR15, NFR20 |
-| **[RunLog (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR10, FR24, NFR11, NFR14 |
-| **[Checkpoint (Model & Schema)](../artifacts/crc-card-and-class-diagram.pdf)** | FR17, NFR4, NFR11 |
-| **[ConnectionManager (WebSocket Streamer)](../artifacts/crc-card-and-class-diagram.pdf)** | FR21, FR22, FR23, NFR2, NFR15 |
-| **[TaskGraphPlan & TaskPlanItem (Pydantic)](../artifacts/crc-card-and-class-diagram.pdf)** | FR1, FR2, FR3, FR4, FR5, NFR22 |
-| **[MCP Tool Registry (tools.py)](../artifacts/crc-card-and-class-diagram.pdf)** | FR8, FR9, FR10, NFR24 |
+| :--- | :--- |
+| **[User](../artifacts/Class%20And%20Object%20Diagram.pdf)** | FR1, FR13, FR14, NFR6, NFR7 |
+| **[Workflow](../artifacts/Class%20And%20Object%20Diagram.pdf)** | FR1, FR11, FR15, FR16, NFR11 |
+| **[Task](../artifacts/Class%20And%20Object%20Diagram.pdf)** | FR2, FR4, FR7, FR11, FR14, FR16, FR19, FR20 |
+| **[AIAgent](../artifacts/Class%20And%20Object%20Diagram.pdf)** | FR2, FR6, FR7 |
+| **[WorkflowOrchestrator](../artifacts/Class%20And%20Object%20Diagram.pdf)** | FR1, FR2, FR3, FR4, FR5, FR19 |
+| **[ApprovalRequest](../artifacts/Class%20And%20Object%20Diagram.pdf)** | FR11, FR12, FR13, FR14, FR15 |
+
+The original CRC card describes the responsibilities of the Workflow Orchestrator and relates to FR1, FR2, and FR19.
+
+The object diagram illustrates a workflow paused for human approval, showing assigned AI agents, task dependencies, and a pending approval request. It relates to FR1, FR2, FR4, FR11, and FR12.
+
+### Implementation Traceability
+
+The following backend components support the structural design and provide additional traceability to the implemented system.
+
+| Implementation Component | Requirement ID |
+| :--- | :--- |
+| **[RunLog](../src/backend/models.py)** | FR10, FR24, NFR11, NFR14 |
+| **[Checkpoint](../src/backend/models.py)** | FR17, FR20, NFR4, NFR11 |
+| **[ConnectionManager](../src/backend/main.py)** | FR21, FR22, NFR2, NFR15 |
+| **[TaskGraphPlan and TaskPlanItem](../src/backend/orchestrator.py)** | FR1, FR2, FR3, FR4, FR5, NFR22 |
+| **[Local Tool Registry](../src/backend/tools.py)** | FR8, FR9, FR10 |
 
 ---
 
 ## Activity Diagram Traceability
 
+The following table maps the two activity diagrams to their related functional and non-functional requirements.
+
 | Artifact ID | Artifact Name | Requirement ID |
 | :---: | :--- | :--- |
-| **[ACTIVITY 1.pdf](../artifacts/ACTIVITY%201.pdf)** | Goal Formulation & DAG Synthesis Activity | FR1, FR2, FR3, FR4, FR5, FR26 |
-| **[ACTIVITY 2.pdf](../artifacts/ACTIVITY%202.pdf)** | Execution Engine & Parallel Scheduling Activity | FR7, FR8, FR9, FR16, FR17, FR18, NFR3, NFR4 |
-| **AD-03** | Human-in-the-Loop Review & Approval Gate Activity | FR11, FR12, FR13, FR14, FR15, NFR20 |
-| **AD-04** | Error Detection, Backoff & Downstream Retry Activity | FR19, FR20, NFR12, NFR13, NFR14 |
-| **AD-05** | Real-Time Telemetry Broadcasting Activity | FR21, FR22, FR23, FR24, FR25, NFR2 |
-| **AD-06** | Executive Report Compilation & Export Activity | FR27, FR28, FR29, FR30, NFR10, NFR29 |
+| **[AD-01](../artifacts/ACTIVITY%201.pdf)** | Create a Workflow | FR1, FR2, FR3, FR4, FR5, FR6, FR10, FR11 |
+| **[AD-02](../artifacts/ACTIVITY%202.pdf)** | Execute a Workflow | FR11, FR12, FR15, FR16, FR19, FR20, NFR13, NFR14 |
 
 ---
 
+## Requirements Pending Artifact Traceability
+
+The following requirements are included in the final SRS but do not currently have corresponding artifact references in the traceability tables.
+
+| Requirement IDs | Artifact Reference |
+| :--- | :---: |
+| FR26, FR27, FR28, FR29, FR30 | TBD |
+| NFR1, NFR5, NFR8, NFR9, NFR10 | TBD |
+| NFR16, NFR17, NFR19, NFR21 | TBD |
+| NFR23, NFR24, NFR25 | TBD |
+| NFR26, NFR27, NFR28, NFR29, NFR30 | TBD |
+
+---
+
+
 # Software Artifacts
 
-This section catalogs all design diagrams, architecture blueprints, system proposals, and specification documents produced across both the midterm and final project phases for Team Athena. Hyperlinks point directly to the persistent repository artifacts.
+This section provides links to the requirements documents, design diagrams, project documentation, and other artifacts developed throughout the Athena project.
 
-### Requirements & Project Governance Documents
-* [Final Software Requirements Specification (Markdown)](software_requirements_specification_final.md)
-* [Midterm Software Requirements Specification (Markdown)](software_requirements_specification.md)
-* [System Request Document (PDF)](System%20Request.pdf)
-* [Team Athena Midterm Presentation Slides (PDF)](Team_Athena_Mid-Term%20Presentation.pdf)
-* [Formal Project Proposal Template (Markdown)](proposal-template.md)
-* [Term Project Website (GitHub Pages)](../index.md)
+### Requirements & Project Documentation
+
+- [Final Software Requirements Specification](software_requirements_specification_final.md)
+- [Midterm Software Requirements Specification](software_requirements_specification.md)
+- [System Request Document (PDF)](System%20Request.pdf)
+- [Team Athena Midterm Presentation (PDF)](Team_Athena_Mid-Term%20Presentation.pdf)
+- [Formal Project Proposal Template](proposal-template.md) 
+- [Team Athena Final Presentation (PDF)](Team_Athena_Final_Presentation.pdf)
 
 ### Architectural & Design Diagrams
-* [Use Case Diagram 1 (PDF)](../artifacts/use-case-diagram-1.pdf)
-* [Use Case Diagram 2 (PDF)](../artifacts/use-case-diagram-2.pdf)
-* [Activity Diagram 1: DAG Synthesis (PDF)](../artifacts/ACTIVITY%201.pdf)
-* [Activity Diagram 2: Execution Engine (PDF)](../artifacts/ACTIVITY%202.pdf)
-* [CRC Card and Class Diagram (PDF)](../artifacts/crc-card-and-class-diagram.pdf)
-* [Artifacts Catalog Readme (Markdown)](../artifacts/README.md)
-* [Class And Object Diagram (PDF)](../artifacts/Class%20And%20Object%20Diagram.pdf)
 
+- [Use Case Diagram 1: Create and Configure Workflow (PDF)](../artifacts/use-case-diagram-1.pdf)
+- [Use Case Diagram 2: Execute and Monitor Workflow (PDF)](../artifacts/use-case-diagram-2.pdf)
+- [Activity Diagram 1: Create a Workflow (PDF)](../artifacts/ACTIVITY%201.pdf)
+- [Activity Diagram 2: Execute a Workflow (PDF)](../artifacts/ACTIVITY%202.pdf)
+- [CRC Card and Rough Class Diagram (PDF)](../artifacts/crc-card-and-class-diagram.pdf)
+- [Class and Object Diagram (PDF)](../artifacts/Class%20And%20Object%20Diagram.pdf)
+- [Artifacts Catalog](../artifacts/README.md)
+
+### Implementation & Testing Documentation
+
+- [Project README and Installation Instructions](../README.md)
+- [Source Code Documentation](../src/README.md)
+- [Testing Documentation](../tests/README.md)
+
+### Project Website
+
+- [Team Athena Project Website](https://kanchery.github.io/GVSU-CIS641-ATHENA/)
+---
