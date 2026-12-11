@@ -34,6 +34,8 @@ These tasks are assigned to specialized agents (`Researcher`, `Analyst`, `Writer
 - **[System Request Document (PDF)](docs/System%20Request.pdf)**
 - **[Team Athena Midterm Presentation Slides (PDF)](docs/Team_Athena_Mid-Term%20Presentation.pdf)**
 - **[Formal Project Proposal Template](docs/proposal-template.md)**
+  
+- **[Team Athena Final Presentation (PDF)](docs/Team_Athena_Final_Presentation.pdf)**
 
 ---
 
