@@ -348,6 +348,7 @@ This section provides links to the requirements documents, design diagrams, proj
 - [Project README and Installation Instructions](../README.md)
 - [Source Code Documentation](../src/README.md)
 - [Testing Documentation](../tests/README.md)
+- [Automated Unit and Integration Test Suite](../tests/test_core.py)
 
 ### Project Website
 
