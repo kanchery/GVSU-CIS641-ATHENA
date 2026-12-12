@@ -74,7 +74,8 @@ GVSU-CIS641-ATHENA/
 │   ├── frontend/
 │   └── README.md
 ├── tests/
-│   └── README.md
+│   ├── README.md
+│   └── test_core.py
 ├── website/
 │   └── README.md
 ├── .env.example
